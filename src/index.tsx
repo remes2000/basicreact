@@ -1,7 +1,22 @@
 import { BasicReact } from "./basicreact.js";
 
-const hello = (
-  <h1 className="my-header">Hello World</h1>
+const increment = () => {
+  console.log('increment');
+}
+
+const decrement = () => {
+  console.log('decrement');
+};
+
+const myApp = (
+  <section className="box-container">
+    <div>0</div>
+    <div>
+      <button onclick={decrement}>-</button>
+      <button onclick={increment}>+</button>
+    </div>
+  </section>
 );
 
-console.log(hello);
+const root = document.querySelector('#root');
+BasicReact.render(myApp, root);
